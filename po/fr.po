@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: glide\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-08-23 14:50+0100\n"
+"POT-Creation-Date: 2026-12-16 09:45+0100\n"
 "PO-Revision-Date: 2026-08-23 16:08+0000\n"
 "Last-Translator: Anonymous <noreply@weblate.org>\n"
 "Language-Team: French <https://hosted.weblate.org/projects/glide/glide/fr/>\n"
@@ -180,7 +180,7 @@ msgstr "Synchronisation de la piste de sous-titres"
 msgid "Close"
 msgstr "Fermer"
 
-#: src/main.rs:746
+#: src/main.rs:755
 msgid "Disable"
 msgstr "Désactiver"
 
@@ -192,7 +192,7 @@ msgstr "Choisir un fichier"
 msgid "Open"
 msgstr "Ouvrir"
 
-#: src/ui_context.rs:605
+#: src/ui_context.rs:629
 msgid ""
 "An error report was saved. If you decide to file a bug, please include the "
 "report file."
@@ -200,26 +200,26 @@ msgstr ""
 "Un rapport d'erreur a été enregistré. Si vous décidez de déposer un bug, "
 "veuillez inclure le fichier de rapport."
 
-#: src/ui_context.rs:607
+#: src/ui_context.rs:631
 msgid "Missing debug message"
 msgstr "Message de débogage manquant"
 
-#: src/ui_context.rs:608
+#: src/ui_context.rs:632
 msgid "Debug informations:"
 msgstr "Informations de débogage:"
 
-#: src/ui_context.rs:611
+#: src/ui_context.rs:635
 msgid "An error occurred"
 msgstr "Une erreur s'est produite"
 
-#: src/ui_context.rs:612
+#: src/ui_context.rs:636
 msgid "Glide failed to play this media file."
 msgstr "Glide n'a pas pu lire ce fichier multimédia."
 
-#: src/ui_context.rs:627
+#: src/ui_context.rs:651
 msgid "Cancel"
 msgstr "Annuler"
 
-#: src/ui_context.rs:628
+#: src/ui_context.rs:652
 msgid "Report"
 msgstr "Reporter"
