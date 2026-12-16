@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: glide\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-08-23 14:50+0100\n"
+"POT-Creation-Date: 2026-12-16 09:45+0100\n"
 "PO-Revision-Date: 2026-08-23 16:08+0000\n"
 "Last-Translator: Anonymous <noreply@weblate.org>\n"
 "Language-Team: Dutch <https://hosted.weblate.org/projects/glide/glide/nl/>\n"
@@ -182,7 +182,7 @@ msgstr "Ondertitelspoor synchroniseren"
 msgid "Close"
 msgstr "Sluiten"
 
-#: src/main.rs:746
+#: src/main.rs:755
 msgid "Disable"
 msgstr "Uitschakelen"
 
@@ -194,7 +194,7 @@ msgstr "Kies een bestand"
 msgid "Open"
 msgstr "Openen"
 
-#: src/ui_context.rs:605
+#: src/ui_context.rs:629
 msgid ""
 "An error report was saved. If you decide to file a bug, please include the "
 "report file."
@@ -202,30 +202,30 @@ msgstr ""
 "Er is een foutenverslag opgeslagen. Als je een bug meldt, voeg dit verslag "
 "dan bij."
 
-#: src/ui_context.rs:607
+#: src/ui_context.rs:631
 msgid "Missing debug message"
 msgstr "Ontbrekend foutopsporingsbericht"
 
-#: src/ui_context.rs:608
+#: src/ui_context.rs:632
 #, fuzzy
 #| msgid "Debug informations: {}"
 msgid "Debug informations:"
 msgstr "Foutopsporingsinformatie: {}"
 
-#: src/ui_context.rs:611
+#: src/ui_context.rs:635
 msgid "An error occurred"
 msgstr "Er is een fout opgetreden"
 
-#: src/ui_context.rs:612
+#: src/ui_context.rs:636
 #, fuzzy
 #| msgid "Glide failed to play this media file. {body}"
 msgid "Glide failed to play this media file."
 msgstr "Glide kan dit mediabestand niet afspelen. {body}"
 
-#: src/ui_context.rs:627
+#: src/ui_context.rs:651
 msgid "Cancel"
 msgstr "Annuleren"
 
-#: src/ui_context.rs:628
+#: src/ui_context.rs:652
 msgid "Report"
 msgstr "Melden"
