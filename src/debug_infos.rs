@@ -103,7 +103,6 @@ fn fill_capabilities(media_type: &MediaType) -> Vec<Capability> {
         let caps = gst::caps::Caps::from_str(&name).unwrap();
         for factory in decoder_factories.iter() {
             if factory.can_sink_any_caps(&caps) {
-                let f = factory.create().build().unwrap();
                 let rank: i32 = factory.rank().into_glib();
                 let hardware = factory
                     .metadata(gst::ELEMENT_METADATA_KLASS)
@@ -111,14 +110,9 @@ fn fill_capabilities(media_type: &MediaType) -> Vec<Capability> {
                     .split('/')
                     .collect::<Vec<&str>>()
                     .contains(&"Hardware");
-                let mut element_name = f.name().to_string();
-                element_name.pop();
-                if element_name.ends_with('-') {
-                    element_name.pop();
-                }
                 decoders.push(Capability {
                     name: codec.name.to_string(),
-                    gst_element_name: element_name,
+                    gst_element_name: factory.name().to_string(),
                     rank,
                     hardware,
                 });
