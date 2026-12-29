@@ -102,27 +102,28 @@ fn fill_capabilities(media_type: &MediaType) -> Vec<Capability> {
         let name = format!("{prefix}/{0}", codec.caps);
         let caps = gst::caps::Caps::from_str(&name).unwrap();
         for factory in decoder_factories.iter() {
-            if factory.can_sink_any_caps(&caps) {
-                let f = factory.create().build().unwrap();
-                let rank: i32 = factory.rank().into_glib();
-                let hardware = factory
-                    .metadata(gst::ELEMENT_METADATA_KLASS)
-                    .expect("Missing klass")
-                    .split('/')
-                    .collect::<Vec<&str>>()
-                    .contains(&"Hardware");
-                let mut element_name = f.name().to_string();
-                element_name.pop();
-                if element_name.ends_with('-') {
-                    element_name.pop();
-                }
-                decoders.push(Capability {
-                    name: codec.name.to_string(),
-                    gst_element_name: element_name,
-                    rank,
-                    hardware,
-                });
+            if !factory.can_sink_any_caps(&caps) {
+                continue;
             }
+            let f = factory.create().build().unwrap();
+            let rank: i32 = factory.rank().into_glib();
+            let hardware = factory
+                .metadata(gst::ELEMENT_METADATA_KLASS)
+                .expect("Missing klass")
+                .split('/')
+                .collect::<Vec<&str>>()
+                .contains(&"Hardware");
+            let mut element_name = f.name().to_string();
+            element_name.pop();
+            if element_name.ends_with('-') {
+                element_name.pop();
+            }
+            decoders.push(Capability {
+                name: codec.name.to_string(),
+                gst_element_name: element_name,
+                rank,
+                hardware,
+            });
         }
     }
 
