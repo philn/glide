@@ -131,10 +131,15 @@ fn fill_capabilities(media_type: &MediaType) -> Vec<Capability> {
 
 impl DebugInfos {
     pub fn new() -> Self {
-        let mut playbin3_enabled = gst::version() >= (1, 24, 0, 0);
-        if let Ok(val) = std::env::var("GST_PLAY_USE_PLAYBIN3") {
-            playbin3_enabled = val == "1";
-        }
+        // playbin2 support was removed in 1.26, see
+        // https://gitlab.freedesktop.org/gstreamer/gstreamer/-/merge_requests/7648.
+        let playbin3_enabled = if gst::version() >= (1, 26, 0, 0) {
+            true
+        } else if let Ok(val) = std::env::var("GST_PLAY_USE_PLAYBIN3") {
+            val == "1"
+        } else {
+            false
+        };
 
         let features: Vec<String> = match option_env!("VERGEN_CARGO_FEATURES") {
             Some(val) => val.split(',').map(|v| v.to_string()).collect::<Vec<_>>(),
