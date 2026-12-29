@@ -124,9 +124,16 @@ impl UIContext {
         let click_controller = gtk::GestureClick::new();
         let weak_app = gtk_app.downgrade();
         click_controller.connect_released(move |_event, npress, _x, _y| {
+            let app = match weak_app.upgrade() {
+                Some(a) => a,
+                None => return,
+            };
+
             if npress >= 2 {
-                if let Some(app) = weak_app.upgrade() {
-                    app.activate_action("fullscreen", None);
+                app.activate_action("fullscreen", None);
+            } else if let Ok(cookie) = INHIBIT_COOKIE.lock() {
+                if (*cookie).is_some() {
+                    app.activate_action("pause", None);
                 }
             }
         });
